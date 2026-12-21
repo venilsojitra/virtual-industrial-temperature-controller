@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "author": "Venil Sojitra",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -130, "left": -120, "attrs": { "temperature": "24", "humidity": "40" } },
+    { "type": "wokwi-lcd1602", "id": "lcd1", "top": -150, "left": 140, "attrs": { "pins": "i2c" } },
+    { "type": "wokwi-led", "id": "led_red", "top": 60, "left": 210, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 120, "left": 170, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led_yellow", "top": 60, "left": 280, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 120, "left": 240, "attrs": { "value": "220" } },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": 150, "left": 290, "attrs": { "volume": "0.1" } },
+    { "type": "wokwi-pushbutton", "id": "btn_up", "top": 190, "left": -120, "attrs": { "color": "green", "label": "UP" } },
+    { "type": "wokwi-pushbutton", "id": "btn_down", "top": 260, "left": -120, "attrs": { "color": "blue", "label": "DOWN" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "dht1:VCC", "esp:3V3", "red", [] ],
+    [ "dht1:GND", "esp:GND.1", "black", [] ],
+    [ "dht1:SDA", "esp:15", "green", [] ],
+    [ "lcd1:VCC", "esp:5V", "red", [] ],
+    [ "lcd1:GND", "esp:GND.2", "black", [] ],
+    [ "lcd1:SDA", "esp:21", "blue", [] ],
+    [ "lcd1:SCL", "esp:22", "purple", [] ],
+    [ "esp:2", "r1:1", "red", [] ],
+    [ "r1:2", "led_red:A", "red", [] ],
+    [ "led_red:C", "esp:GND.3", "black", [] ],
+    [ "esp:18", "r2:1", "gold", [] ],
+    [ "r2:2", "led_yellow:A", "gold", [] ],
+    [ "led_yellow:C", "esp:GND.3", "black", [] ],
+    [ "esp:4", "bz1:2", "orange", [] ],
+    [ "bz1:1", "esp:GND.3", "black", [] ],
+    [ "btn_up:1.l", "esp:25", "green", [] ],
+    [ "btn_up:2.r", "esp:GND.1", "black", [] ],
+    [ "btn_down:1.l", "esp:26", "blue", [] ],
+    [ "btn_down:2.r", "esp:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}
